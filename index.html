@@ -277,7 +277,7 @@
     <p class="kicker">A little corner of the internet, made only for you</p>
     <h1 class="names">Chol <span class="amp">&amp;</span> My Love</h1>
     <p class="lede">Some dates change everything. Mine is the day my favorite person arrived in this world.</p>
-    <div><span class="date-pill"><span class="heart">♥</span> April 16, 1992 <span class="heart">♥</span></span></div>
+    <div><span class="date-pill"><span class="heart">♥</span> June 16, 1992 <span class="heart">♥</span></span></div>
     
     <figure class="her-photo">
       <img src="her.jpg" alt="My Love" />
@@ -296,12 +296,12 @@
     <h2>The day <em>you</em> were born</h2>
     <p class="sub">Long before I knew your name, the world quietly became a better place — because it now had you in it.</p>
 
-    <div class="bigdate" aria-label="April 16, 1992">
+    <div class="bigdate" aria-label="June 16, 1992">
       <div class="cell"><div class="num">16</div><div class="lab">Day</div></div>
-      <div class="cell"><div class="num">April</div><div class="lab">Month</div></div>
+      <div class="cell"><div class="num">June</div><div class="lab">Month</div></div>
       <div class="cell"><div class="num">1992</div><div class="lab">Year</div></div>
     </div>
-    <p class="thursday">Thursday, April 16, 1992 — my favorite day in history.</p>
+    <p class="thursday">Tuesday, June 16, 1992 — my favorite day in history.</p>
     <div class="divider" aria-hidden="true">♥</div>
     <p class="count-note" style="margin-top:26px">That makes <strong id="daysOfYou">…</strong> wonderful days of you in this world — and every single one of them led me to you.</p>
   </div>
@@ -311,9 +311,9 @@
   <div class="wrap">
     <p class="eyebrow">Counting every second</p>
     <h2 id="countTitle">Until your next birthday</h2>
-    <p class="sub" id="countSub">Because April 16 is not just a date — it is a celebration I get to look forward to all year.</p>
+    <p class="sub" id="countSub">Because June 16 is not just a date — it is a celebration I get to look forward to all year.</p>
 
-    <div class="count" role="timer" aria-label="Countdown to April 16">
+    <div class="count" role="timer" aria-label="Countdown to June 16">
       <div class="box"><div class="v" id="cdD">–</div><div class="l">Days</div></div>
       <div class="box"><div class="v" id="cdH">–</div><div class="l">Hours</div></div>
       <div class="box"><div class="v" id="cdM">–</div><div class="l">Minutes</div></div>
@@ -353,9 +353,9 @@
 
     <div class="letter" id="letterBody" hidden>
       <p class="dear">My Love,</p>
-      <p>Of all the days on the calendar, one will always be mine to treasure: <strong>April 16, 1992</strong> — the day you came into this world, and quietly, without even knowing it, changed mine forever.</p>
+      <p>Of all the days on the calendar, one will always be mine to treasure: <strong>June 16, 1992</strong> — the day you came into this world, and quietly, without even knowing it, changed mine forever.</p>
       <p>You are my calm on hard days, my laughter on ordinary days, and my favorite thought at the end of every day. Loving you is the easiest and most beautiful thing I have ever done.</p>
-      <p>So today, tomorrow, and on every April 16 still to come, I promise you this: my heart is yours, my hand is yours, and my whole life is happier simply because you are in it.</p>
+      <p>So today, tomorrow, and on every June 16 still to come, I promise you this: my heart is yours, my hand is yours, and my whole life is happier simply because you are in it.</p>
       <p>Happy to celebrate you — not only on your birthday, but every single day.</p>
       <p class="from">Forever yours</p>
       <p class="sign">Chol</p>
@@ -374,7 +374,7 @@
   </div>
 </section>
 
-<footer>Chol <span class="heart">♥</span> My Love &nbsp;·&nbsp; April 16, 1992 &nbsp;·&nbsp; Forever</footer>
+<footer>Chol <span class="heart">♥</span> My Love &nbsp;·&nbsp; June 16, 1992 &nbsp;·&nbsp; Forever</footer>
 
 <button id="musicStop" type="button">⏸ Stop the music</button>
 
@@ -423,7 +423,7 @@
   }
 
   /* ---------- days of you + birthday countdown ---------- */
-  var birth = new Date(1992, 3, 16); /* April 16, 1992 (local) */
+  var birth = new Date(1992, 5, 16); /* June 16, 1992 (local) */
   function pad(n){ return (n < 10 ? "0" : "") + n; }
 
   function tick() {
@@ -433,15 +433,15 @@
     document.getElementById("daysOfYou").textContent =
       days.toLocaleString("en-US");
 
-    var isToday = now.getMonth() === 3 && now.getDate() === 16;
+    var isToday = now.getMonth() === 5 && now.getDate() === 16;
     var year = now.getFullYear();
-    var next = new Date(year, 3, 16);
-    if (today > next) { year += 1; next = new Date(year, 3, 16); }
+    var next = new Date(year, 5, 16);
+    if (today > next) { year += 1; next = new Date(year, 5, 16); }
 
     if (isToday) {
       document.getElementById("countTitle").innerHTML = "Happy Birthday, <em>My Love!</em>";
       document.getElementById("countSub").textContent =
-        "Today is your day — April 16. The whole world should celebrate you, and I intend to lead the way.";
+        "Today is your day — June 16. The whole world should celebrate you, and I intend to lead the way.";
       document.getElementById("cdD").textContent = "0";
       document.getElementById("cdH").textContent = "00";
       document.getElementById("cdM").textContent = "00";
@@ -461,7 +461,7 @@
     document.getElementById("cdM").textContent = pad(m);
     document.getElementById("cdS").textContent = pad(s);
     document.getElementById("countNote").innerHTML =
-      "On <strong>April 16, " + year + "</strong> you turn <strong>" + (year - 1992) +
+      "On <strong>June 16, " + year + "</strong> you turn <strong>" + (year - 1992) +
       "</strong> — and I will be right beside you, celebrating the best day of the year.";
   }
   tick();
@@ -471,7 +471,7 @@
   var notes = [
     "You are my favorite hello and my hardest goodbye.",
     "In a world full of people, my eyes will always search for you.",
-    "April 16, 1992 gave the world you — and gave me my whole heart.",
+    "June 16, 1992 gave the world you — and gave me my whole heart.",
     "Your smile is my favorite place in the world.",
     "I did not believe in forever until I met you.",
     "Every love story is beautiful, but ours is my favorite.",
@@ -613,9 +613,9 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 (function(){
 function pad(n){return (n<10?"0":"")+n;}
 function tick(){
- var now=new Date(),year=now.getFullYear(),next=new Date(year,3,16);
+ var now=new Date(),year=now.getFullYear(),next=new Date(year,5,16);
  var today=new Date(year,now.getMonth(),now.getDate());
- if(today>next){year+=1;next=new Date(year,3,16);}
+ if(today>next){year+=1;next=new Date(year,5,16);}
  var diff=next-now;
  var d=document.getElementById("cdD"),h=document.getElementById("cdH"),m=document.getElementById("cdM"),sec=document.getElementById("cdS");
  if(d)d.textContent=Math.floor(diff/86400000);
@@ -623,9 +623,9 @@ function tick(){
  if(m)m.textContent=pad(Math.floor(diff%3600000/60000));
  if(sec)sec.textContent=pad(Math.floor(diff%60000/1000));
  var dy=document.getElementById("daysOfYou");
- if(dy&&!dy.textContent)dy.textContent=Math.floor((today-new Date(1992,3,16))/86400000).toLocaleString("en-US");
+ if(dy&&!dy.textContent)dy.textContent=Math.floor((today-new Date(1992,5,16))/86400000).toLocaleString("en-US");
  var cn=document.getElementById("countNote");
- if(cn&&!cn.innerHTML)cn.innerHTML="On <strong>April 16, "+year+"</strong> you turn <strong>"+(year-1992)+"</strong> — and I will be right beside you, celebrating the best day of the year.";
+ if(cn&&!cn.innerHTML)cn.innerHTML="On <strong>June 16, "+year+"</strong> you turn <strong>"+(year-1992)+"</strong> — and I will be right beside you, celebrating the best day of the year.";
 }
 setTimeout(function(){
  var sec=document.getElementById("cdS");
