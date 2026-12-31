@@ -603,5 +603,50 @@ if(env){env.addEventListener("click",play);}
 document.getElementById("songStop").addEventListener("click",function(e){e.stopPropagation();if(audio){audio.pause();audio.currentTime=0;}this.classList.remove("show");});
 })();
 </script>
+
+<!-- mobile hardening + fallback -->
+<style>
+.petal,.burst{pointer-events:none!important}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+</style>
+<script>
+(function(){
+function pad(n){return (n<10?"0":"")+n;}
+function tick(){
+ var now=new Date(),year=now.getFullYear(),next=new Date(year,3,16);
+ var today=new Date(year,now.getMonth(),now.getDate());
+ if(today>next){year+=1;next=new Date(year,3,16);}
+ var diff=next-now;
+ var d=document.getElementById("cdD"),h=document.getElementById("cdH"),m=document.getElementById("cdM"),sec=document.getElementById("cdS");
+ if(d)d.textContent=Math.floor(diff/86400000);
+ if(h)h.textContent=pad(Math.floor(diff%86400000/3600000));
+ if(m)m.textContent=pad(Math.floor(diff%3600000/60000));
+ if(sec)sec.textContent=pad(Math.floor(diff%60000/1000));
+ var dy=document.getElementById("daysOfYou");
+ if(dy&&!dy.textContent)dy.textContent=Math.floor((today-new Date(1992,3,16))/86400000).toLocaleString("en-US");
+ var cn=document.getElementById("countNote");
+ if(cn&&!cn.innerHTML)cn.innerHTML="On <strong>April 16, "+year+"</strong> you turn <strong>"+(year-1992)+"</strong> — and I will be right beside you, celebrating the best day of the year.";
+}
+setTimeout(function(){
+ var sec=document.getElementById("cdS");
+ if(!sec||!sec.textContent||sec.textContent==="00"){
+   tick();setInterval(tick,1000);
+   var nt=document.getElementById("noteText");
+   if(nt&&!nt.textContent){nt.textContent="“You are my favorite hello and my hardest goodbye.”";var nc=document.getElementById("noteCount");if(nc)nc.textContent="Note 1 of 8";}
+ }
+},1600);
+/* envelope + kiss safety net (only acts if main handler did not) */
+var env=document.getElementById("envelope");
+if(env){env.addEventListener("click",function(){setTimeout(function(){
+ var letter=document.getElementById("letterBody");
+ if(letter&&letter.hidden){env.style.display="none";var hint=document.getElementById("letterHint");if(hint)hint.style.display="none";letter.hidden=false;letter.classList.add("open");}
+},350);});}
+var kb=document.getElementById("kissBtn"),kisses=0;
+if(kb){kb.addEventListener("click",function(){setTimeout(function(){
+ var kc=document.getElementById("kissCount");
+ if(kc&&!kc.innerHTML){kisses++;kc.innerHTML=kisses===1?"One kiss sent — straight to your heart. ♥":"<strong>"+kisses+"</strong> kisses sent, and counting…";}
+},350);});}
+})();
+</script>
 </body>
 </html>
